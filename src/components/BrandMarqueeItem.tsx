@@ -36,39 +36,39 @@ export function BrandMarqueeItem({ brand, size = 'lg' }: Props) {
         cfg.padding
       )}
     >
-      {/* Beam vertical */}
+      {/* Beam vertical — sempre visível no mobile, hover no desktop */}
       <span
         aria-hidden="true"
-        className="hologram-beam opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        className="hologram-beam opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"
         style={{ height: cfg.beamHeight, bottom: size === 'lg' ? '78px' : '36px' }}
       />
 
-      {/* Holograma flutuante */}
+      {/* Holograma flutuante — sempre visível no mobile */}
       <div
         className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
         style={{ top: size === 'lg' ? '24px' : '12px' }}
       >
-        <div className="hologram-scan opacity-0 -translate-y-3 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-700 ease-out">
+        <div className="hologram-scan opacity-100 translate-y-0 scale-100 md:opacity-0 md:-translate-y-3 md:scale-90 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-hover:scale-100 transition-all duration-700 ease-out">
           <BrandLogo brand={brand} size={cfg.logo} className="hologram" />
         </div>
       </div>
 
-      {/* Linha-base do projetor */}
+      {/* Linha-base do projetor — sempre visível no mobile */}
       <span
         aria-hidden="true"
         className={cn(
-          'hologram-base absolute opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none',
+          'hologram-base absolute opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 pointer-events-none',
           cfg.basePosition
         )}
         style={{ width: size === 'lg' ? '180px' : '90px' }}
       />
 
-      {/* Nome da marca */}
+      {/* Nome da marca — já claro no mobile, escurece p/ desktop */}
       <span
         className={cn(
           'font-display tracking-[0.02em] uppercase leading-none transition-colors',
           cfg.text,
-          'text-silver-700 group-hover:text-silver-100'
+          'text-silver-100 md:text-silver-700 md:group-hover:text-silver-100'
         )}
       >
         {brand}

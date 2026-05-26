@@ -151,9 +151,10 @@ export default function Home() {
       {/* ───────────── MARQUEE HOLOGRÁFICO ───────────── */}
       {brands.length > 0 && (
         <section className="relative border-y border-silver-800/40 bg-onyx/20 overflow-hidden">
-          <p className="eyebrow text-center pt-8">Passe o cursor para projetar</p>
+          <p className="eyebrow text-center pt-8 hidden md:block">Passe o cursor para projetar</p>
+          <p className="eyebrow text-center pt-8 md:hidden">Marcas que projetamos</p>
           <div className="py-6">
-            <Marquee speed={50} reverse>
+            <Marquee speed={50} speedMobile={18} reverse>
               {brands.flatMap((b, i, arr) => [
                 <BrandMarqueeItem key={b} brand={b} size="lg" />,
                 ...(i === arr.length - 1 ? [] : [<span key={`star-${i}`} className="text-silver-800 text-4xl self-end pb-6">·</span>])
