@@ -1,0 +1,343 @@
+@import '@fontsource/bebas-neue/400.css';
+@import '@fontsource/manrope/300.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+
+@font-face {
+  font-family: '911 Porscha';
+  src: url('/fonts/911-porscha-bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #0a0a0a;
+    color: #f5f5f0;
+  }
+
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #c8c8cc;
+    color: #0a0a0a;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c2c2e;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3c3c3e;
+  }
+}
+
+@layer components {
+  .ghost-text {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(200, 200, 204, 0.12);
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .silver-text {
+    background: linear-gradient(180deg, #f3f3f3 0%, #9c9c9f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #9c9c9f;
+  }
+
+  .display-1 {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .display-2 {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+
+  .line-decor {
+    position: absolute;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(200, 200, 204, 0.25), transparent);
+    height: 1px;
+  }
+
+  .card-vehicle {
+    transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 400ms, box-shadow 400ms ease;
+  }
+  .card-vehicle:hover {
+    transform: translateY(-4px);
+    border-color: rgba(220, 230, 240, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(220, 230, 240, 0.18),
+      0 8px 28px rgba(0, 0, 0, 0.4),
+      0 0 36px rgba(200, 215, 235, 0.10),
+      0 0 80px rgba(180, 200, 230, 0.06);
+  }
+
+  /* Luz prateada seguindo o cursor */
+  .card-lit {
+    position: relative;
+    isolation: isolate;
+  }
+  .card-lit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        320px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(225, 235, 250, 0.22),
+        rgba(190, 205, 235, 0.08) 28%,
+        transparent 58%
+      );
+    opacity: 0;
+    transition: opacity 450ms ease;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    z-index: 5;
+  }
+  .card-lit:hover::after {
+    opacity: 1;
+  }
+  /* Borda interna luminosa que se acende */
+  .card-lit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.45),
+        transparent 70%
+      );
+    opacity: 0;
+    transition: opacity 600ms ease;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    padding: 1px;
+    z-index: 6;
+  }
+  .card-lit:hover::before {
+    opacity: 1;
+  }
+
+  /* ───────── Holograma ───────── */
+  .hologram {
+    color: #d8ecff;
+    filter:
+      drop-shadow(0 0 6px rgba(180, 220, 255, 0.85))
+      drop-shadow(0 0 14px rgba(140, 200, 255, 0.55))
+      drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+    animation: hologram-flicker 2.6s ease-in-out infinite, hologram-float 4.5s ease-in-out infinite;
+    will-change: filter, transform, opacity;
+  }
+
+  .hologram-scan {
+    position: relative;
+    isolation: isolate;
+  }
+  .hologram-scan::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 2px,
+      rgba(255, 255, 255, 0.10) 2px 3px
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hologram-scan::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(200, 230, 255, 0.18) 50%,
+      transparent 100%
+    );
+    background-size: 100% 30%;
+    background-repeat: no-repeat;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: hologram-scan-line 3.2s linear infinite;
+    z-index: 2;
+  }
+
+  /* Beam de projeção saindo do nome */
+  .hologram-beam {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(
+      to top,
+      rgba(180, 220, 255, 0.5),
+      rgba(180, 220, 255, 0.15),
+      transparent
+    );
+    pointer-events: none;
+    filter: blur(2px);
+  }
+
+  /* Base do projetor (linha no chão) */
+  .hologram-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 1px;
+    width: 60%;
+    background: linear-gradient(90deg, transparent, rgba(180, 220, 255, 0.85), transparent);
+    box-shadow: 0 0 12px rgba(180, 220, 255, 0.6);
+  }
+}
+
+@keyframes hologram-flicker {
+  0%, 100% { opacity: 1; }
+  37% { opacity: 0.92; }
+  52% { opacity: 0.85; }
+  73% { opacity: 0.96; }
+  88% { opacity: 0.78; }
+}
+
+@keyframes hologram-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes hologram-scan-line {
+  0% { background-position: 0% -30%; }
+  100% { background-position: 0% 130%; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* ─── Contract paper (página pública /contrato/:token) ─── */
+.contract-paper {
+  position: relative;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 22mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #18181b;
+  font-family: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.55;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+.contract-header { border-bottom: 1px solid #d4d4d8; padding-bottom: 8mm; margin-bottom: 8mm; }
+.contract-header * { color: #18181b !important; }
+.contract-watermark {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 120pt; color: rgba(120, 120, 120, 0.10);
+  letter-spacing: 0.1em; pointer-events: none; z-index: 1; user-select: none;
+}
+.contract-watermark-red { color: rgba(220, 38, 38, 0.12); }
+.contract-body { position: relative; z-index: 2; }
+.contract-body h1 {
+  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14pt;
+  text-align: center; text-transform: uppercase; letter-spacing: 0.04em;
+  margin: 0 0 8mm 0; color: #18181b;
+}
+.contract-body h2 {
+  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 11pt;
+  margin: 6mm 0 2mm 0; color: #18181b;
+}
+.contract-body h3 { font-weight: 600; font-size: 10.5pt; margin: 4mm 0 1mm 0; color: #27272a; }
+.contract-body p {
+  text-align: justify; margin: 0 0 3mm 0; hyphens: auto; -webkit-hyphens: auto;
+}
+.contract-body strong { font-weight: 700; color: #18181b; }
+.contract-body hr { border: 0; border-top: 1px solid #d4d4d8; margin: 6mm 0; }
+.contract-body ul { padding-left: 6mm; margin: 0 0 3mm 0; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #ffffff !important; }
+  body * { visibility: hidden; }
+  .contract-paper, .contract-paper * { visibility: visible; }
+  .contract-paper {
+    position: absolute; left: 0; top: 0; box-shadow: none !important;
+    margin: 0; width: 100%; min-height: auto;
+  }
+  .no-print { display: none !important; }
+}
